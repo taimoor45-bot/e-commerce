@@ -56,5 +56,5 @@ export const adminData: AdminItem[] = [
     title: "Collections",
     icon: <LibraryBig className="h-5 w-5" />,
     link: "/admin/collections",
-  },
+  }
 ];
