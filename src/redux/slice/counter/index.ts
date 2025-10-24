@@ -1,15 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit";
+
 export const counterSlice = createSlice({
   name: 'counter',
-  initialState:0,
-  reducers: {
-    increment:(state) => state + 1,
-    decrement: (state) => 
-      state - 1
-    ,
-    
+  initialState: {
+    isOpen: false,
   },
-})
-export const { increment, decrement } = counterSlice.actions
+  reducers: {
+    toggleSidebar: (state) => {
+      state.isOpen = !state.isOpen;
+    },
+  },
+});
 
-export default counterSlice.reducer
+export const { toggleSidebar } = counterSlice.actions;
+
+export default counterSlice.reducer;
