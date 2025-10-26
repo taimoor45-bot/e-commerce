@@ -1,17 +1,20 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import React, { useState } from "react";
+import React, {useEffect, useState } from "react";
 import { createCategory } from "../../../../../lib/Fiestore/categories/write";
-
+import toast from "react-hot-toast";
+import { useRouter, useSearchParams } from "next/navigation";
+import { updateCategory } from "../../../../../lib/Fiestore/categories/read";
 const Form = () => {
   const [formdata, setFormdata] = useState({
     name: "",
     slug: "",
   });
-
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-
+ const [loading, setLoading]=useState(false);
+ const searchParams = useSearchParams();
+ const categoryId = searchParams.get('id');
+ const router=useRouter();
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormdata({
       ...formdata,
@@ -19,56 +22,56 @@ const Form = () => {
     });
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setSelectedFile(e.target.files[0]);
-    }
-  };
-
-  const handleSubmit = async(e: React.FormEvent) => {
+ 
+  const fetchData = async () => {
     
+    setLoading(true);
+    try {
+       const res= await updateCategory({id:categoryId})
+      
+    if(!res){
+      toast.error("Category not found");
+  }
+  else{
+    setFormdata({
+      name: res.name,
+      slug: res.slug,
+    });
+} 
+  } catch (error) {
+   
+    toast.error(error as string);
+    } 
+     setLoading(false);
+      
+  };
+   
+  useEffect(()=>{
+    if(categoryId){
+      fetchData();
+    }
+  },[categoryId]);
+  
+    const handleSubmit = async(e: React.FormEvent) => {
+      setLoading(true);
     e.preventDefault();
     try {
-       await createCategory({ formdata, selectedFile });
-        console.log("Code Executed");
-    alert("Category Created Successfully");
+       await createCategory({ formdata });
+       setFormdata({ name: "", slug: "" });
+        toast.success("Category Created Successfully");
     } catch (error) {
-      console.error(error); 
-      alert(error) 
+      console.error(error);
+      toast.error("Failed to create category");
+      
     }
-
-   
+     router.push('/admin/categories');
+       setLoading(false);
+    
   };
-
   return (
-    <div className="flex-1 bg-white rounded-xl p-4">
+    <div className="flex-1 bg-white rounded-xl p-4 md:w-[30%] w-full">
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-        <h4 className="font-medium text-xl">Create Category</h4>
-
-        <div className="">
-          <label className="block text-sm font-medium text-gray-400">
-            Image <span className="text-red-400">*</span>
-          </label>
-          <Input
-            type="file"
-            name="image"
-            multiple
-            onChange={handleFileChange}
-            className="mt-1 block w-full"
-          />
-        </div>
-        <div className="flex mt-2">
-  {selectedFile && (
-    <img
-      src={URL.createObjectURL(selectedFile)}
-      alt="Preview"
-      width={70}
-      height={70}
-      className="rounded-md object-cover border"
-    />
-  )}
-</div>
-
+        <h4 className="font-medium text-xl">{categoryId? "Update category":"Create Category"}</h4>
         <div className="">
           <label className="block text-sm font-medium text-gray-400">
             Name <span className="text-red-400">*</span>
@@ -97,10 +100,12 @@ const Form = () => {
 
         <div className="">
           <Button
+          
             type="submit"
             className="w-full mt-6 bg-black text-white font-medium text-[14px] px-4 py-2 rounded-md"
           >
-            Create
+           
+            {loading ? "Loading ...": categoryId? "Update":"Create "} 
           </Button>
         </div>
       </form>

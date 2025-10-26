@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 const Sidebar = () => {
   return (
-    <aside className="flex flex-col border-r-2 h-screen w-[260px] px-4 py-6 bg-white">
+    <aside className="flex flex-col border-r-2 h-screen md:w-[260px] w-[200px] px-4 py-6 bg-white">
       <div className="mb-8">
         <Logo />
       </div>
