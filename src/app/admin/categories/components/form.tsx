@@ -23,34 +23,32 @@ const Form = () => {
   };
 
  
+useEffect(() => {
   const fetchData = async () => {
+    if (!categoryId) return;
     
     setLoading(true);
     try {
-       const res= await updateCategory({id:categoryId})
+      const res = await updateCategory({ id: categoryId as string });
       
-    if(!res){
-      toast.error("Category not found");
-  }
-  else{
-    setFormdata({
-      name: res.name,
-      slug: res.slug,
-    });
-} 
-  } catch (error) {
-   
-    toast.error(error as string);
-    } 
-     setLoading(false);
-      
-  };
-   
-  useEffect(()=>{
-    if(categoryId){
-      fetchData();
+      if (!res) {
+        toast.error("Category not found");
+      } else {
+        setFormdata({
+          name: res.name,
+          slug: res.slug,
+        });
+      }
+    } catch (error) {
+      toast.error(error as string);
     }
-  },[categoryId]);
+    setLoading(false);
+  };
+
+  if (categoryId) {
+    fetchData();
+  }
+}, [categoryId]);
   
     const handleSubmit = async(e: React.FormEvent) => {
       setLoading(true);

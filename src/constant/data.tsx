@@ -4,6 +4,7 @@ import {
   Layers2,
   LayoutDashboard,
   LibraryBig,
+  ShieldCheck,
   ShoppingCart,
   Star,
   User,
@@ -56,5 +57,10 @@ export const adminData: AdminItem[] = [
     title: "Collections",
     icon: <LibraryBig className="h-5 w-5" />,
     link: "/admin/collections",
+  },
+   {
+    title: "Admins",
+    icon: <ShieldCheck className="h-5 w-5" /> ,
+    link: "/admin/admins",
   }
 ];
