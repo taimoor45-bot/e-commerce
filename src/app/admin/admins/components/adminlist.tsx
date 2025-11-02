@@ -1,30 +1,18 @@
 "use client";
 import React from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { collection, getDocs, getFirestore } from "firebase/firestore";
+import {  useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Edit, Trash } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { deleteAdmins } from "../../../../../lib/Fiestore/admins/write";
+import { useAdmins } from "../../../../../lib/Fiestore/admins/read";
 
 const AdminList = () => {
-  const db = getFirestore();
-  const fetchAdmin = async () => {
-    const snapshot = await getDocs(collection(db, "admins"));
-    return snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...(doc.data() as { name: string; email: string }),
-    }));
-  };
-
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["admins"],
-    queryFn: fetchAdmin,
-  });
+  const  {data,error,isLoading}=useAdmins()
 
   if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error: {(error as Error).message}</div>;
+  if (error) return <div>Error: {(error as Error).message}</div>;
 
   return (
     <div className="md:w-[60%] p-5 flex flex-col rounded-xl">

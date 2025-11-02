@@ -4,8 +4,8 @@ import { Input } from "@/components/ui/input";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
-import { UpdateBrands } from "../../../../../lib/Fiestore/brands/read";
 import { createBrands } from "../../../../../lib/Fiestore/brands/write";
+import { UpdateBrands } from "../../../../../lib/Fiestore/brands/read-server";
 
 
 const BrandsForm = () => {

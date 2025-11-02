@@ -1,29 +1,19 @@
 "use client";
 import React from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { collection, getDocs, getFirestore } from "firebase/firestore";
+
 import { Button } from "@/components/ui/button";
 import { Edit, Trash } from "lucide-react";
 import { deleteCategory } from "../../../../../lib/Fiestore/categories/write";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { useCategories } from "../../../../../lib/Fiestore/categories/read";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ListView = () => {
-  const db = getFirestore();
-  const fetchCategories = async () => {
-  const snapshot = await getDocs(collection(db, "categories"));
-  return snapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...(doc.data() as { name: string; slug: string }), 
-  }));
-};
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["categories"],
-    queryFn: fetchCategories,
-  });
+  const  {categoriesData,error,isLoading}=useCategories()
 
   if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error: {(error as Error).message}</div>;
+  if (error) return <div>Error: {(error as Error).message}</div>;
 
   return (
     <div className="md:w-[60%] p-5 flex flex-col rounded-xl">
@@ -38,7 +28,7 @@ const ListView = () => {
           </tr>
         </thead>
         <tbody>
-          {data?.map((item, index) => (
+          {categoriesData?.map((item, index) => (
             <Row key={item.id} item={item} index={index} />
           ))}
         </tbody>

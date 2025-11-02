@@ -9,6 +9,7 @@ export const createBrands = async ({
   if (!formdata.name.trim()) {
     throw new Error("Brand name is required");
   }
+  
 
   const newId = doc(collection(db, "ids")).id;
   await setDoc(doc(db, "brands", newId), {

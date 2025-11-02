@@ -1,31 +1,18 @@
 "use client";
 import React from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { collection, getDocs, getFirestore } from "firebase/firestore";
+import {useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Edit, Trash } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { deleteBrands } from "../../../../../lib/Fiestore/brands/write";
+import { useBrands } from "../../../../../lib/Fiestore/brands/read";
 
 const BrandList = () => {
-  const db = getFirestore();
-
-  const fetchBrands = async () => {
-    const snapshot = await getDocs(collection(db, "brands"));
-    return snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...(doc.data() as { name: string; slug: string }),
-    }));
-  };
-
-  const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["brands"],
-    queryFn: fetchBrands,
-  });
+   const  {brandData,error,isLoading}=useBrands()
 
   if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error: {(error as Error).message}</div>;
+  if (error) return <div>Error: {(error as Error).message}</div>;
 
   return (
     <div className="md:w-[60%] p-5 flex flex-col rounded-xl">
@@ -39,7 +26,7 @@ const BrandList = () => {
           </tr>
         </thead>
         <tbody>
-          {data?.map((item, index) => (
+          {brandData?.map((item, index) => (
             <Row key={item.id} item={item} index={index} />
           ))}
         </tbody>

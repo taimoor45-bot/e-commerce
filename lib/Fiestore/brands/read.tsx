@@ -1,11 +1,22 @@
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "../../Firebase";
 
-export const UpdateBrands = async ({ id }: { id: string }) => {
-  const data = await getDoc(doc(db, "brands", id));
-  if (data.exists()) {
-    return data.data();
-  } else {
-    return null;
-  }
-};
+import { useQuery } from "@tanstack/react-query";
+import { getFirestore, getDocs, collection } from "firebase/firestore";
+
+export function useBrands() {
+  const db = getFirestore();
+
+  const fetchAdmins = async () => {
+    const snapshot = await getDocs(collection(db, "brands"));
+    return snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...(doc.data() as { name: string; slug: string }),
+    }));
+  };
+
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["brands"],
+    queryFn: fetchAdmins,
+  });
+   const brandData=data??[]
+  return { brandData, isLoading, isError, error };
+}

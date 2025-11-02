@@ -5,7 +5,7 @@ import React, {useEffect, useState } from "react";
 import { createCategory } from "../../../../../lib/Fiestore/categories/write";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
-import { updateCategory } from "../../../../../lib/Fiestore/categories/read";
+import { updateCategory } from "../../../../../lib/Fiestore/categories/read-server";
 const Form = () => {
   const [formdata, setFormdata] = useState({
     name: "",
